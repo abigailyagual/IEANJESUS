@@ -175,9 +175,46 @@ public function create(
         ->whereKey($template->category_id)
         ->get();
 
+    $occupiedPeriods = MonthlyReport::query()
+        ->where('category_id', $template->category_id)
+        ->orderBy('id')
+        ->get()
+        ->groupBy(fn ($report) =>
+            $report->report_year . '-' . $report->report_month
+        )
+        ->map(function ($reports) use ($user) {
+            return [
+                'exists' => true,
+                'reports' => $reports
+                    ->filter(fn ($report) =>
+                        $user->canViewMonthlyReport($report)
+                    )
+                    ->map(function ($report) use ($user) {
+                        $editable = in_array(
+                            $report->status,
+                            ['draft', 'observed'],
+                            true
+                        ) && $user->canEditMonthlyReport($report);
+
+                        return [
+                            'id' => $report->id,
+                            'status' => $report->status,
+                            'editable' => $editable,
+                            'url' => route(
+                                $editable
+                                    ? 'monthly-reports.edit'
+                                    : 'monthly-reports.show',
+                                $report
+                            ),
+                        ];
+                    })->values(),
+            ];
+        });
+
     return view('monthly-reports.create', compact(
         'template',
-        'categories'
+        'categories',
+        'occupiedPeriods'
     ));
 }
 
