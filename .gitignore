@@ -18,3 +18,13 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Respaldos locales y archivos temporales
+/Actualizacion-IEANJESUS-Espanol/
+/Actualizacion-IEANJESUS-Interfaces/
+/Actualizacion-IEANJESUS-Roles/
+/Respaldos/
+/Revision-IEANJESUS/
+/backups/storage/
+/storage/framework/lsp-*.php
+
