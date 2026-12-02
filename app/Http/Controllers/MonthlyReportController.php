@@ -271,6 +271,25 @@ public function store(
         $user,
         $validatedValues
     ) {
+        // RN-01 y RN-06: impedir informes duplicados por periodo.
+        // Bloquear el departamento para serializar creaciones simultaneas.
+        Category::query()
+            ->whereKey($categoryId)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        $existingReport = MonthlyReport::query()
+            ->where('category_id', $categoryId)
+            ->where('report_month', $data['report_month'])
+            ->where('report_year', $data['report_year'])
+            ->first();
+
+        if ($existingReport) {
+            throw ValidationException::withMessages([
+                'report_month' => 'Ya existe un informe para este departamento y periodo. Consulte los informes registrados antes de continuar.',
+            ]);
+        }
+
         $report = MonthlyReport::create([
             'report_template_id' => $template->id,
             'category_id' => $categoryId,
