@@ -12,9 +12,9 @@
 
     $statusLabels = [
         'draft' => 'Borrador',
-        'in_review' => 'En revisión',
+        'in_review' => 'En revisiÃ³n',
         'approved' => 'Aprobado',
-        'rejected' => 'Devuelto para corrección',
+        'rejected' => 'Devuelto para correcciÃ³n',
         'archived' => 'Archivado',
     ];
 
@@ -24,7 +24,7 @@
         'medium' => 'Media',
         'high' => 'Alta',
         'urgent' => 'Urgente',
-        'critical' => 'Crítica',
+        'critical' => 'CrÃ­tica',
     ];
 
     $typeLabels = [
@@ -40,14 +40,14 @@
     <div class="panel-header">
         <div>
             <h2 class="text-base font-semibold text-slate-900">
-                Búsqueda y filtros
+                BÃºsqueda y filtros
             </h2>
 
             <p class="text-sm text-slate-500">
                 {{ $activeDepartmentName === 'Todos los departamentos'
                     ? 'Todos los departamentos'
                     : $activeDepartmentName }}
-                · Los resultados se actualizan sin recargar la página.
+                Â· Los resultados se actualizan sin recargar la pÃ¡gina.
             </p>
         </div>
 
@@ -55,7 +55,7 @@
 
             {{-- Filtro por departamento --}}
             <select
-                wire:model="categoryId"
+                wire:model.live="categoryId"
                 class="block rounded-md border-slate-300 shadow-sm focus:border-slate-400 focus:ring-slate-400"
             >
                 <option value="">Todos los departamentos</option>
@@ -69,7 +69,7 @@
 
             {{-- Filtro por estado --}}
             <select
-                wire:model="status"
+                wire:model.live="status"
                 class="block rounded-md border-slate-300 shadow-sm focus:border-slate-400 focus:ring-slate-400"
             >
                 <option value="">Todos los estados</option>
@@ -81,12 +81,12 @@
                 @endforeach
             </select>
 
-            {{-- Búsqueda --}}
+            {{-- BÃºsqueda --}}
             <input
                 type="text"
-                wire:model.debounce.350ms="search"
+                wire:model.live.debounce.350ms="search"
                 class="block rounded-md border-slate-300 shadow-sm focus:border-slate-400 focus:ring-slate-400 xl:col-span-2"
-                placeholder="Código, nombre del informe o referencia"
+                placeholder="CÃ³digo, nombre del informe o referencia"
             >
 
             {{-- Tareas asignadas y limpieza de filtros --}}
@@ -95,7 +95,7 @@
 
                     <input
                         type="checkbox"
-                        wire:model="onlyTasks"
+                        wire:model.live="onlyTasks"
                         class="rounded border-slate-300 text-slate-900 shadow-sm focus:ring-slate-400"
                     >
 
@@ -131,13 +131,13 @@
 
                 <thead class="bg-slate-50 text-left text-slate-500">
                     <tr>
-                        <th class="px-5 py-3 font-medium">Código</th>
+                        <th class="px-5 py-3 font-medium">CÃ³digo</th>
                         <th class="px-5 py-3 font-medium">Informe mensual</th>
                         <th class="px-5 py-3 font-medium">Departamento</th>
                         <th class="px-5 py-3 font-medium">Responsable</th>
                         <th class="px-5 py-3 font-medium">Etapa actual</th>
                         <th class="px-5 py-3 font-medium">Estado</th>
-                        <th class="px-5 py-3 font-medium">Fecha límite</th>
+                        <th class="px-5 py-3 font-medium">Fecha lÃ­mite</th>
                     </tr>
                 </thead>
 
@@ -147,12 +147,12 @@
 
                         <tr class="hover:bg-slate-50">
 
-                            {{-- Código del informe --}}
+                            {{-- CÃ³digo del informe --}}
                             <td class="px-5 py-4 font-medium text-slate-700">
-                                {{ $document->registration_number ?: 'Sin código' }}
+                                {{ $document->registration_number ?: 'Sin cÃ³digo' }}
                             </td>
 
-                            {{-- Nombre y características --}}
+                            {{-- Nombre y caracterÃ­sticas --}}
                             <td class="px-5 py-4">
 
                                 <a
@@ -191,7 +191,7 @@
                                 {{ $document->author?->name ?: 'No asignado' }}
                             </td>
 
-                            {{-- Etapa de revisión --}}
+                            {{-- Etapa de revisiÃ³n --}}
                             <td class="px-5 py-4">
 
                                 <div class="font-medium text-slate-800">
@@ -214,10 +214,10 @@
 
                             </td>
 
-                            {{-- Fecha límite --}}
+                            {{-- Fecha lÃ­mite --}}
                             <td class="px-5 py-4 text-slate-600">
                                 {{ optional($document->due_at)->format('d/m/Y')
-                                    ?: 'Sin fecha límite' }}
+                                    ?: 'Sin fecha lÃ­mite' }}
                             </td>
 
                         </tr>
@@ -242,7 +242,7 @@
         </div>
     </div>
 
-    {{-- Paginación --}}
+    {{-- PaginaciÃ³n --}}
     <div class="border-t border-slate-200 px-5 py-4">
         {{ $documents->links() }}
     </div>
